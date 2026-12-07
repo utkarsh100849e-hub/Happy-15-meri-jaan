@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our Fifteen Months</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Karla:wght@400;600&display=swap">
+<style>
+:root{--bg:#e9eef6;--veil:rgba(233,238,246,.86);--fg:#1d2746;--muted:#566083;--print:#fff;--ink:#27304f;--accent:#c22f5b;--ph:#cdd7ea;--good:#1f8a5b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a2e;--veil:rgba(20,26,46,.86);--fg:#eef0fa;--muted:#a9b1d0;--print:#222a45;--ink:#eef0fa;--accent:#ff7fa3;--ph:#323c60;--good:#53d39b;color-scheme:dark}}
+body{margin:0;background:var(--bg) url("post/bgr.jpeg") center/cover fixed no-repeat;color:var(--fg);font:16px/1.6 Karla,system-ui,sans-serif;text-align:center}
+main{max-width:820px;margin:24px auto;padding:28px max(16px,env(safe-area-inset-right,0px)) 28px max(16px,env(safe-area-inset-left,0px));background:var(--veil);border-radius:8px}
+@media (max-width:600px){main{margin:0;border-radius:0;min-height:100vh;box-sizing:border-box}}
+h1{font:700 3rem/1.1 Caveat,cursive;margin:0 0 16px}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}
+@media (max-width:520px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.tile{position:relative;min-width:0;padding:6px;background:var(--print);border:2px solid transparent;border-radius:4px;box-shadow:0 3px 8px #0002;cursor:pointer}
+.tile.sel{border-color:var(--accent);transform:translateY(-3px)}
+.tile.ok{border-color:var(--good)}
+.tile.bad{border-color:var(--accent);opacity:.75}
+.tile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.photo{display:block;width:100%;aspect-ratio:3/4;object-fit:contain;background:var(--ph)}
+.pos{position:absolute;top:2px;left:2px;min-width:22px;padding:0 6px;border-radius:99px;background:var(--bg);color:var(--fg);font:600 12px/22px Karla,sans-serif;font-variant-numeric:tabular-nums}
+#status{min-height:1.6em;margin:0 0 12px;color:var(--ink);font-variant-numeric:tabular-nums}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+button.act{font:600 15px Karla,sans-serif;background:var(--print);color:var(--fg);border:1px solid var(--ph);border-radius:99px;padding:10px 18px;cursor:pointer}
+button.act.main{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+button.act:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#win{margin-top:28px;text-align:left}
+#win h2{font:700 2.4rem/1.2 Caveat,cursive;color:var(--accent);text-align:center;margin:0 0 12px}
+#open{display:block;margin:0 auto 16px}
+#letter{background:var(--print);color:var(--ink);padding:20px 22px;border-radius:4px;box-shadow:0 4px 12px #0002;margin:0;font-size:1.1rem;line-height:1.7;white-space:pre-line}
+</style>
+</head>
+<body>
+<main>
+<h1>Our 15 months</h1>
+<div id="grid"></div>
+<p id="status" aria-live="polite"></p>
+<div class="actions"><button class="act main" id="check">Check my order</button><button class="act" id="shuffle">Shuffle again</button></div>
+<section id="win" hidden>
+<h2>You got it, my love</h2>
+<button class="act main" id="open" type="button">Open my message for you</button>
+<p id="letter" hidden></p>
+</section>
+</main>
+<script>
+// 1) Your message (blank lines make new paragraphs):
+const message=`HAPPY 15 MONTHSSSS BABYYYY!!!! It's so crazy that itni jaldi 15 months hogaye, I still remember that fateful night when the stars aligned and we got together, I love you so so so much. I love you a lot baby, i can never do anything that will harm you , your smile is the most beautiful thing in this world, you are the most gorgeous person, the prettiest human being, the cutest baby, the smallest person, so so kuchupuchu you are, the fucking smartest, and the strongest of all beings, and more than everything else you got the most perseverence. I love all these things about you, your smile and the til above your lips a little extra maybe.
+
+We've been best friends for so long, and you're still my comfort person , your smile and your happiness make me so happy. I am so sorry for making you sad on so many occasions , and it has been smth recurring these past few months, but trust me i dont wanna see you cry or make you sad, it pains me a lot to think that I am the one who makes the lil kid inside you cry instead of making her happy.
+
+Another thing that we are missing is ig the fact that 2026 will be the first year we spent together, ig we did well, obv we had our highs and lows, thankyou so much for supporting me during the intern summer, and during the grade wala thing and when i was thoda kam confident during the start of the year with the cg thing. I promise that I will keep working on the weaknesses, and plan so many things and we'll create many many memories babyy, I love you so so much, and ik last few months have been a bit of a low point but I wanna get us out of this, and we'll be out there and be happy and deal with all the hiccups this world gives us.
+
+I love you babyy, and I believe in you, and i will always be by your side and support you always pragya, you're so super iloveyou and you're gonna get the greatest highest intern and foreign mei vo bhi and aunty uncle will be so proud of you , just like me, I love you shona i love you babyyy.
+
+I am gonna say sorry again for all the misunderstanding, all the shortcomings, all the days i didbt put in efforts for you and us, and all the days you cried because of me, trust me i am moving in the better direction. and we will be going on a lot more staycations in the next 15 months and have so much fun and make so many memories and talk so much and have so many different sorts of food and try new things and I love youuu, iloveyou shona, iloveyou baby, i loveyou meri jaan, i love you meri darling, i love you meri princess, i love you meri pukki, iloveyou meri shonumon, i love you meri diamong, i love you meri sonpadi, i love you kuchu puchu, i love you puklu, iloveyou pucchi, i love you meri kucchi, iloveyou my aag ka gola, i love you princy, and i love you pragya pranjal.
+
+Yours and yours only(humesha),
+Izuku`;
+// 2) Photos live in the folder "post", named img1 ... img15 in chronological order.
+//    Change ".jpeg" if your files use another extension (.jpg, .png, .webp).
+const EXT=".jpeg";
+const COUNT=15;
+const photos=Array.from({length:COUNT},(_,i)=>"post/img"+(i+1)+EXT);
+
+const grid=document.getElementById("grid"),status=document.getElementById("status"),win=document.getElementById("win");
+const letterEl=document.getElementById("letter"),openBtn=document.getElementById("open");
+let order=[],sel=null,moves=0,marks=null;
+
+function shuffle(){
+ do{order=photos.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}}
+ while(order.every((v,i)=>v===i));
+ sel=null;moves=0;marks=null;win.hidden=true;letterEl.hidden=true;openBtn.hidden=false;status.textContent="";render();
+}
+function render(){
+ grid.innerHTML="";
+ order.forEach((id,pos)=>{
+  const b=document.createElement("button");
+  b.type="button";b.className="tile"+(sel===pos?" sel":"")+(marks?(marks[pos]?" ok":" bad"):"");
+  b.setAttribute("aria-label","Position "+(pos+1)+(sel===pos?", selected":""));
+  b.innerHTML=`<img class="photo" src="${photos[id]}" alt=""><span class="pos">${pos+1}</span>`;
+  b.onclick=()=>pick(pos);grid.append(b);
+ });
+}
+function pick(pos){
+ if(!win.hidden)return;
+ if(sel===null){sel=pos}
+ else if(sel===pos){sel=null}
+ else{[order[sel],order[pos]]=[order[pos],order[sel]];sel=null;moves++;marks=null;status.textContent=moves+" swap"+(moves===1?"":"s")}
+ render();
+}
+document.getElementById("check").onclick=()=>{
+ marks=order.map((id,pos)=>id===pos);const n=marks.filter(Boolean).length;
+ if(n===COUNT){
+  status.textContent="All "+COUNT+" in place, in "+moves+" swaps.";
+  letterEl.textContent=message;
+  win.hidden=false;win.scrollIntoView({behavior:"smooth",block:"start"});
+ }else status.textContent=n+" of "+COUNT+" in the right place. Keep going.";
+ sel=null;render();
+};
+openBtn.onclick=()=>{letterEl.hidden=false;openBtn.hidden=true;letterEl.scrollIntoView({behavior:"smooth",block:"start"})};
+document.getElementById("shuffle").onclick=shuffle;
+shuffle();
+</script>
+</body>
+</html>
